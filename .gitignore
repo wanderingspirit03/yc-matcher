@@ -11,3 +11,4 @@ dist/
 build/
 *.log
 vc-connect-ui/.git
+vc-connect-ui/
