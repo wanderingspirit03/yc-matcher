@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.cache/
+.DS_Store
+*.pyc
+node_modules/
+env/
+venv/
+.env
+dist/
+build/
+*.log
+vc-connect-ui/.git
