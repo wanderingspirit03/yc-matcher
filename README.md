@@ -40,6 +40,7 @@ The rest of this README explains that flow without deep technical jargon and sho
 - Troubleshooting
 
 **What Happens Under the Hood**
+- Orchestration with Agno: The backend uses the Agno framework to run an agentic workflow that parses your input, retrieves the best‑fit firms/partners, and drafts outreach emails in a single, reliable flow.
 - Input understanding: The system reads your text or deck and turns it into a short summary and lightweight filters like stage (Seed/Series A), geography (US/Europe), and focus keywords (e.g., fintech, climate). It uses a safe, deterministic text embedding so results don’t change randomly.
 - Matching: It compares your summary to two small files of VC info stored in the repo: `data/vc_firms.jsonl` and `data/vc_partners.jsonl`. Each line is a firm or partner profile with thesis, stage, geo, and portfolio examples. The match score blends semantic similarity with simple filter overlap.
 - Evidence: For each partner, we show up to four “evidence chips” such as focus areas, stages, geos, and a thesis quote. Where possible, the source URL of that information is included.
@@ -108,7 +109,7 @@ Notes
 
 **Project Structure (for orientation)**
 - `src/api/server.py` — Web API that accepts your input and returns matches + emails
-- `src/workflows/vc_matcher.py` — Matching logic and knowledge base access
+- `src/workflows/vc_matcher.py` — Agno‑based agentic workflow for matching and synthesis
 - `src/api/transformers.py` — Turns matches into the UI‑friendly cards and email drafts
 - `frontend/` — Vite/React app with drag‑and‑drop upload and results UI
 - `data/` — Curated firm/partner records used for matching
